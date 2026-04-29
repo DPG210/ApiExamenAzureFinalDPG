@@ -40,10 +40,19 @@ namespace ApiExamenAzureFinalDPG.Controllers
         }
         [HttpPost]
         [Route("[action]")]
-        public async Task<ActionResult> CreateUsuario(Usuario model)
+        public async Task<ActionResult> CreateUsuario(
+            [FromForm] string nombre,
+            [FromForm] string email,
+            [FromForm] string password,
+            IFormFile imagen)
         {
-            await this.repo.CreateUsuarioAsync(model.Nombre, model.Email,
-                 model.Password, model.Imagen);
+            if (imagen == null || imagen.Length == 0)
+                return BadRequest("La imagen es obligatoria.");
+
+            using Stream stream = imagen.OpenReadStream();
+            string nombreImagen = imagen.FileName;
+
+            await this.repo.CreateUsuarioAsync(nombre, email, password, nombreImagen, stream);
             return Ok();
         }
         [HttpGet]

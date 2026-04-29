@@ -89,7 +89,7 @@ namespace ApiExamenAzureFinalDPG.Services
                     BlobName = blobName,
                     Resource = "b",
                     StartsOn = DateTimeOffset.UtcNow.AddMinutes(-5),
-                    ExpiresOn = DateTimeOffset.UtcNow.AddHours(1)
+                    ExpiresOn = DateTimeOffset.UtcNow.AddMinutes(1)
                 };
                 sasBuilder.SetPermissions(BlobSasPermissions.Read);
                 return blobClient.GenerateSasUri(sasBuilder).AbsoluteUri;

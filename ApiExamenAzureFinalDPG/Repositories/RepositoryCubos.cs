@@ -37,15 +37,19 @@ namespace ApiExamenAzureFinalDPG.Repositories
                 return await this.context.Usuarios.MaxAsync(z => z.IdUsuario) + 1;
             }
         }
-        public async Task CreateUsuarioAsync(string nombre, string email, string password, string imagen)
+        public async Task CreateUsuarioAsync(string nombre, string email, string password, string imagenNombre, Stream imagenStream)
         {
+            // Subir imagen al blob container en carpeta USUARIOS/
+            string blobName = $"USUARIOS/{imagenNombre}";
+            await this.service.UploadBlobAsync("usuarios", blobName, imagenStream);
+
             Usuario user = new Usuario
             {
                 IdUsuario = await this.GetMaxIdUsuarioAsync(),
                 Nombre = nombre,
                 Email = email,
                 Password = password,
-                Imagen = imagen
+                Imagen = imagenNombre  // Solo el nombre, sin ruta
             };
             await this.context.Usuarios.AddAsync(user);
             await this.context.SaveChangesAsync();
@@ -117,7 +121,7 @@ namespace ApiExamenAzureFinalDPG.Repositories
                         imagePath = $"USUARIOS/{imagePath}";
                     }
 
-                    model.Imagen = this.service.GetBlobUrl("cubos", imagePath);
+                    model.Imagen = this.service.GetBlobUrl("usuarios", imagePath);
                 }
                 else
                 {
@@ -147,5 +151,6 @@ namespace ApiExamenAzureFinalDPG.Repositories
 
             return cubos;
         }
+
     }
 }

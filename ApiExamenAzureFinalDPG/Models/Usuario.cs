@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace ApiExamenAzureFinalDPG.Models
 {
-    [Table("USUARIOSCUBO")]
+    [Table("USUARIOSCUBO2")]
     public class Usuario
     {
         [Key]

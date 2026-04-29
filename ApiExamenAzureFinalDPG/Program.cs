@@ -38,6 +38,7 @@ KeyVaultSecret secreto =
     await secretClient.GetSecretAsync("secretosql");
 KeyVaultSecret secreto2 =
     await secretClient.GetSecretAsync("secretoblob");
+
 string connectionString =
     secreto.Value;
 builder.Services.AddTransient<RepositoryCubos>();
