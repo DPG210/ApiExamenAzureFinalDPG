@@ -22,6 +22,7 @@ namespace ApiExamenAzureFinalDPG.Helpers
             this.Audience = secretAudience.Value;
             KeyVaultSecret secretKey = this.secretclient.GetSecret("SecretKey");
             this.SecretKey = secretKey.Value;
+
         }
 
         public SymmetricSecurityKey GetKeyToken()
